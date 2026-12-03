@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Center — Campus Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0ee2515c60810616===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6E4A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973319',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A2E',
+        'light-on-primary-container': '#FFECE8',
+        'light-secondary': '#276958',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF0DA',
+        'light-on-secondary-container': '#2E6F5E',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788D',
+        'light-on-tertiary-container': '#D8F6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D1',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DF',
+        'light-surface-container-highest': '#F3DED9',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FBDCD4',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716B',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A2',
+        'dark-primary': '#FFB4A2',
+        'dark-on-primary': '#611200',
+        'dark-primary-container': '#B84A2E',
+        'dark-on-primary-container': '#FFECE8',
+        'dark-secondary': '#92D3BF',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#035141',
+        'dark-on-secondary-container': '#81C2AE',
+        'dark-tertiary': '#7CD3EA',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788D',
+        'dark-on-tertiary-container': '#D8F6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F3DED9',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#433633',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322F',
+        'dark-on-surface': '#F3DED9',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B84',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#F3DED9',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A43C21',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared App Shell Header (Verbatim parity) -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-3">
+        <div class="flex items-center gap-8">
+          <a href="../landing/Landing.html" class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Campus Connect</span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-1" aria-label="App navigation">
+            <a href="../matches-discovery/MatchesDiscovery.html" class="rounded-sm px-3 py-1.5 font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Matches</a>
+            <a href="../housing-search/HousingSearch.html" class="rounded-sm px-3 py-1.5 font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Housing</a>
+            <a href="../verification-center/VerificationCenter.html" aria-current="page" class="rounded-sm bg-light-surface-container px-3 py-1.5 font-body text-label-lg text-light-primary" data-design-text-token="label-lg">Verification</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../verification-center/VerificationCenter.html" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">shield</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Level 2 · Doc Reviewed</span>
+          </a>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex h-9 w-9 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-light-primary px-1 text-light-on-primary">
+              <span class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP_lHtAqEHTKACCCzwpiWx4x9Kn5l7jQjUW4_QVuknWRsNaj9wH2E6_8C_nzHQMUP4Nk2FiI-tQ-PuP3hOEA7MVLJXr79hOhH6vgpI6DT5osagIfF7wGE-pIKwdZNX17oQktR9yExdHO4yv7-aQFPKdLDJzwdJybjNpqESJ9k5tLkmzjgCdz9Io114EHmOnUpmRFzf7VTfM8zT9QwSg0sG8dgIL0EPujlPbyJ4Nl5nzya0bj4daoE1v5U" alt="Rohan Deshmukh" class="h-8 w-8 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="b66a086458cfd768===../../images/avatar_student_1.jpg">
+            <span class="hidden sm:inline font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Rohan D.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Trust Status Sub-bar -->
+      <div class="border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-3">
+          <div class="flex items-center gap-3">
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Current access:</span>
+            <span class="font-body text-label-lg text-light-secondary" data-design-text-token="label-lg">Browse, Chat, Roommate Matching &amp; Posting Unlocked</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Next: College Email OTP for Level 3</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 mx-auto w-full max-w-[1280px] px-6 py-8 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Verification Center</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Trust levels are enforced by server middleware. Complete Level 3 after receiving your college email.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">lock</span>
+          <span>ID &amp; selfie files are private and audit-logged</span>
+        </span>
+      </div>
+
+      <!-- 3-Stage Trust Progression -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Level 1: Completed -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">LEVEL 1 · BASIC</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container px-2.5 py-0.5 font-body text-label-md text-light-on-secondary-container" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span>Approved</span>
+              </span>
+            </header>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Mobile, ID &amp; Live Selfie</h2>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface-variant">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check</span><span>Mobile OTP verified (+91 ••••••4812)</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check</span><span>Government ID uploaded (private)</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check</span><span>Live selfie check matched</span></li>
+            </ul>
+          </div>
+          <p class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Unlocks: Browse listings &amp; 1:1 chat</p>
+        </article>
+
+        <!-- Level 2: Completed -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">LEVEL 2 · DOC REVIEWED</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container px-2.5 py-0.5 font-body text-label-md text-light-on-secondary-container" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span>Approved</span>
+              </span>
+            </header>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Admission Document</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Your VIT Pune MCA admission offer letter was reviewed and approved by moderator <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">ADM-04</span>.
+            </p>
+            <div class="rounded-sm border border-light-outline-variant bg-light-surface-container-low p-3">
+              <p class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">VIT_Admission_2026.pdf</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">1.8 MB · Verified 2 days ago</p>
+            </div>
+          </div>
+          <p class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-secondary" data-design-text-token="label-md">Unlocks: Roommate matching &amp; posting</p>
+        </article>
+
+        <!-- Level 3: Active Step -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded border border-light-primary bg-light-surface-container-lowest p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">LEVEL 3 · VERIFIED STUDENT</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-light-surface-variant px-2.5 py-0.5 font-body text-label-md text-light-primary" data-design-text-token="label-md">Ready</span>
+            </header>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">College Email OTP</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Verify your official `.edu.in` college email to earn the full Verified Student trust badge.
+            </p>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">College email address</span>
+              <input type="email" value="rohan.deshmukh@vit.edu.in" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">OTP valid for 5 min · max 5 attempts · 30s resend gap</span>
+            </label>
+          </div>
+
+          <footer class="pt-3 border-t border-light-outline-variant">
+            <button id="send-otp-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2.5 text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mark_email_read</span>
+              <span>Send 5-minute OTP</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Document Upload Policy & Privacy Notice -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 rounded border border-light-outline-variant bg-light-surface-container-low p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Update or re-upload verification document</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Accepted formats: <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">JPG, PNG, PDF</span> up to <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">5 MB</span>. Unsupported formats or oversized files are rejected before upload.
+          </p>
+          <div class="rounded border border-dashed border-light-outline bg-light-surface-container-lowest p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">cloud_upload</span>
+              <div>
+                <p class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Drop admission letter or fee receipt</p>
+                <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Stored encrypted in private object storage</p>
+              </div>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center gap-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">
+              Choose file
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Privacy &amp; audit guarantees</h2>
+          <ul class="flex flex-col gap-2.5 font-body text-body-md text-light-on-surface-variant">
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">visibility_off</span>
+              <span>Government IDs, selfies, and admission letters are never exposed to other students or property owners.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">history</span>
+              <span>Every moderator view, approval, or rejection is recorded in the immutable audit log with timestamp and reason.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">gavel</span>
+              <span>One account per mobile number; duplicate IDs are automatically flagged for admin review.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared App Shell Footer (Verbatim parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="mx-auto flex max-w-[1280px] flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5">
+        <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Campus Connect · Server-enforced trust levels &amp; deterministic matching</p>
+        <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Need help? Report suspicious profiles immediately.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const otpBtn = document.getElementById('send-otp-btn');
+    otpBtn.addEventListener('click', () => {
+      otpBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>OTP sent · Check college inbox</span>';
+      otpBtn.classList.replace('bg-light-primary', 'bg-light-secondary');
+    });
+  </script>
+
+
+</body></html>

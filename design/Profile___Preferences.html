@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Preferences — Campus Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0ee2515c60810616===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6E4A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973319',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A2E',
+        'light-on-primary-container': '#FFECE8',
+        'light-secondary': '#276958',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF0DA',
+        'light-on-secondary-container': '#2E6F5E',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788D',
+        'light-on-tertiary-container': '#D8F6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EBD5D1',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FFE9E4',
+        'light-surface-container-high': '#F9E4DF',
+        'light-surface-container-highest': '#F3DED9',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#FBDCD4',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716B',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A2',
+        'dark-primary': '#FFB4A2',
+        'dark-on-primary': '#611200',
+        'dark-primary-container': '#B84A2E',
+        'dark-on-primary-container': '#FFECE8',
+        'dark-secondary': '#92D3BF',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#035141',
+        'dark-on-secondary-container': '#81C2AE',
+        'dark-tertiary': '#7CD3EA',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788D',
+        'dark-on-tertiary-container': '#D8F6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110E',
+        'dark-on-background': '#F3DED9',
+        'dark-surface': '#1B110E',
+        'dark-surface-dim': '#1B110E',
+        'dark-surface-bright': '#433633',
+        'dark-surface-container-lowest': '#160C09',
+        'dark-surface-container-low': '#241916',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332724',
+        'dark-surface-container-highest': '#3F322F',
+        'dark-on-surface': '#F3DED9',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B84',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#F3DED9',
+        'dark-inverse-on-surface': '#3A2D2A',
+        'dark-inverse-primary': '#A43C21',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared App Shell Header (Verbatim parity) -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface">
+      <div class="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-3">
+        <div class="flex items-center gap-8">
+          <a href="../landing/Landing.html" class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Campus Connect</span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-1" aria-label="App navigation">
+            <a href="../matches-discovery/MatchesDiscovery.html" class="rounded-sm px-3 py-1.5 font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Matches</a>
+            <a href="../housing-search/HousingSearch.html" class="rounded-sm px-3 py-1.5 font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Housing</a>
+            <a href="../verification-center/VerificationCenter.html" class="rounded-sm px-3 py-1.5 font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">Verification</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../verification-center/VerificationCenter.html" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">shield</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Level 2 · Doc Reviewed</span>
+          </a>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex h-9 w-9 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-light-primary px-1 text-light-on-primary">
+              <span class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP_lHtAqEHTKACCCzwpiWx4x9Kn5l7jQjUW4_QVuknWRsNaj9wH2E6_8C_nzHQMUP4Nk2FiI-tQ-PuP3hOEA7MVLJXr79hOhH6vgpI6DT5osagIfF7wGE-pIKwdZNX17oQktR9yExdHO4yv7-aQFPKdLDJzwdJybjNpqESJ9k5tLkmzjgCdz9Io114EHmOnUpmRFzf7VTfM8zT9QwSg0sG8dgIL0EPujlPbyJ4Nl5nzya0bj4daoE1v5U" alt="Rohan Deshmukh" class="h-8 w-8 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="b66a086458cfd768===../../images/avatar_student_1.jpg">
+            <span class="hidden sm:inline font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Rohan D.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Profile Context Sub-bar -->
+      <div class="border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-3">
+          <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Student Profile &amp; Roommate Preferences</span>
+          <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Unfilled preferences are excluded from scoring, never penalised</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Profile & Preferences Form -->
+    <main class="flex-1 mx-auto w-full max-w-[1280px] px-6 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 4 cols: Identity Summary -->
+        <aside class="lg:col-span-4 rounded border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP_lHtAqEHTKACCCzwpiWx4x9Kn5l7jQjUW4_QVuknWRsNaj9wH2E6_8C_nzHQMUP4Nk2FiI-tQ-PuP3hOEA7MVLJXr79hOhH6vgpI6DT5osagIfF7wGE-pIKwdZNX17oQktR9yExdHO4yv7-aQFPKdLDJzwdJybjNpqESJ9k5tLkmzjgCdz9Io114EHmOnUpmRFzf7VTfM8zT9QwSg0sG8dgIL0EPujlPbyJ4Nl5nzya0bj4daoE1v5U" alt="Rohan Deshmukh" class="h-16 w-16 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="b66a086458cfd768===../../images/avatar_student_1.jpg">
+            <div>
+              <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Rohan Deshmukh</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">VIT Pune · MCA 2026</p>
+              <span class="mt-1 inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Level 2 · Doc Reviewed</span>
+            </div>
+          </div>
+
+          <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Mobile (verified)</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">+91 ••••••4812</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Hometown</span>
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Nashik, Maharashtra</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Move-in target</span>
+              <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">July 10, 2026</span>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1.5 border-t border-light-outline-variant pt-4">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Short roommate intro</span>
+            <textarea rows="3" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">Incoming MCA student at VIT Pune. Early riser, tidy, looking for a quiet 2BHK or twin-sharing PG within 1 km of campus.</textarea>
+          </label>
+        </aside>
+
+        <!-- Right 8 cols: Matching Preferences -->
+        <section class="lg:col-span-8 rounded border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-6">
+          <div class="border-b border-light-outline-variant pb-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Matching preferences</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">These inputs determine your 0–100 compatibility score with other Level 2+ students.</p>
+          </div>
+
+          <form id="prefs-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Target city</span>
+              <input type="text" value="Pune" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">College / Campus</span>
+              <input type="text" value="VIT Pune (Bibwewadi)" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Branch &amp; Batch</span>
+              <input type="text" value="MCA · 2026–2028" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Monthly budget ceiling (₹)</span>
+              <input type="text" value="₹10,000 / month" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Sleep schedule</span>
+              <select class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option selected>Early riser (6 AM – 10:30 PM)</option>
+                <option>Flexible</option>
+                <option>Night owl (After midnight)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Dietary &amp; smoking preference</span>
+              <select class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option selected>Vegetarian · Non-smoker</option>
+                <option>Any diet · Non-smoker</option>
+                <option>No preference</option>
+              </select>
+            </label>
+
+            <div class="sm:col-span-2 flex items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
+              <span id="save-status" class="font-body text-label-md text-light-secondary" data-design-text-token="label-md">All changes sync to your deterministic match score</span>
+              <button id="save-prefs-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">
+                Save preferences
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Shared App Shell Footer (Verbatim parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="mx-auto flex max-w-[1280px] flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5">
+        <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Campus Connect · Server-enforced trust levels &amp; deterministic matching</p>
+        <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Need help? Report suspicious profiles immediately.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('prefs-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('save-status').textContent = 'Preferences saved · Match scores updated';
+    });
+  </script>
+
+
+</body></html>

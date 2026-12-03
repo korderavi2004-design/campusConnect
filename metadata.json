@@ -1,0 +1,6 @@
+{
+  "name": "Campus Connect",
+  "description": "Verified student roommate matching, future classmates directory, and owner-verified housing platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
