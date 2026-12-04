@@ -1,0 +1,26 @@
+# Campus Connect — Project Context
+
+- **Project name:** Campus Connect
+- **Project purpose:** Verified student roommate matching, future classmates directory, and owner-verified housing platform.
+- **Target users:** Incoming/current college students (Levels 1–3), verified property owners, and platform moderators/admins.
+- **Core modules:**
+  - Auth & OTP (mobile OTP signup/login, JWT sessions, token revocation)
+  - Trust Verification (Level 1 Gov ID + selfie, Level 2 admission doc review, Level 3 college email OTP, private doc storage + signed URLs)
+  - Roommate Matching & Classmates (deterministic 0–100 scoring, preferences, requests, cohort directory)
+  - Housing & Owner Portal (owner-verified search, bookmarks, enquiries, owner listing CRUD)
+  - 1:1 Chat & Notifications (persisted threads, bidirectional blocking, in-app notifications)
+  - Trust, Safety & Admin Console (user reports, 3-in-7d auto-suspend, review queue, append-only audit log)
+- **Technology stack:**
+  - Frontend: React 19, TypeScript, Vite 8, Tailwind CSS v4
+  - Backend: Node.js 24 (ESM), Express 4, SQLite (`node:sqlite` `DatabaseSync`), `dotenv`
+- **Backend architecture:** Modular layered REST API (`/api/v1`) — Routes -> Middlewares -> Controllers -> Services -> Repositories -> SQLite Database.
+- **Database:** Embedded relational SQLite database (`backend/data/campus_connect.db`) with foreign keys, WAL mode, and seeded demo data matching the frontend.
+- **Authentication strategy:** Mobile OTP verification issuing signed HS256 JWT access tokens with `tokenVersion` revocation support.
+- **Authorization strategy:** Server-enforced RBAC (`student`, `owner`, `admin`), student trust-level gating (`trustLevel >= 1 | 2 | 3`), and strict object-level ownership checks.
+- **Important integrations:** Local private encrypted/isolated document storage with HMAC-signed expiring download URLs; optional Gemini API key reserved via env (not required for core deterministic backend).
+- **Current implementation status:** AI Studio frontend integrated with complete `/api/v1` Express + SQLite backend; unit and integration tests passing.
+- **Current development phase:** Phase 2 — Implemented & Verified.
+- **Important constraints:**
+  - No separate PRD or architecture diagram existed; requirements are derived strictly from the existing frontend (`src/`), `metadata.json`, and `package.json`.
+  - Frontend and backend must remain contract-compatible while preserving existing frontend UX flows.
+  - Sensitive verification documents (Gov ID, selfie, admission proof) must never be exposed to other students or owners.

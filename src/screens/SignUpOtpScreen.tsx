@@ -2,16 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 
 export function SignUpOtpScreen() {
-  const { navigate, user, updateUserProfile } = useApp();
+  const { navigate, user, updateUserProfile, requestMobileOtp, verifyMobileOtp } = useApp();
 
   const [role, setRole] = useState<'student' | 'owner'>('student');
   const [fullName, setFullName] = useState(user.name);
   const [mobile, setMobile] = useState('9823044812');
   const [otp, setOtp] = useState('482910');
   const [expiresSec, setExpiresSec] = useState(282); // 04:42
-  const [resendCooldown, setResendCooldown] = useState(30);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [resendsRemaining, setResendsRemaining] = useState(5);
   const [error, setError] = useState('');
+  const [otpInfo, setOtpInfo] = useState('');
   const [verified, setVerified] = useState(false);
 
   useEffect(() => {
@@ -25,15 +26,40 @@ export function SignUpOtpScreen() {
   const mm = String(Math.floor(expiresSec / 60)).padStart(2, '0');
   const ss = String(expiresSec % 60).padStart(2, '0');
 
-  const handleResend = () => {
+  const handleResend = async () => {
     if (resendCooldown > 0 || resendsRemaining <= 0) return;
-    setExpiresSec(300);
-    setResendCooldown(30);
-    setResendsRemaining((prev) => Math.max(0, prev - 1));
+    if (!/^\d{10}$/.test(mobile.trim())) {
+      setError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
     setError('');
+    try {
+      const res = await requestMobileOtp({
+        mobile: mobile.trim(),
+        role,
+        name: fullName.trim() || undefined,
+      });
+      setExpiresSec(300);
+      setResendCooldown(res.resendCooldownSec || 30);
+      setResendsRemaining(res.resendsRemaining);
+      if (res.devOtp) {
+        setOtp(res.devOtp);
+        setOtpInfo(`OTP sent (dev preview: ${res.devOtp})`);
+      } else {
+        setOtpInfo('6-digit OTP sent to your mobile.');
+      }
+    } catch (err) {
+      if (err instanceof Error && err.message.includes('Failed to fetch')) {
+        setExpiresSec(300);
+        setResendCooldown(30);
+        setResendsRemaining((prev) => Math.max(0, prev - 1));
+      } else {
+        setError(err instanceof Error ? err.message : 'Unable to send OTP.');
+      }
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim()) {
       setError('Please enter your full name.');
@@ -49,18 +75,34 @@ export function SignUpOtpScreen() {
     }
 
     setError('');
-    setVerified(true);
-
-    if (role === 'student') {
-      updateUserProfile({
+    try {
+      await verifyMobileOtp({
+        mobile: mobile.trim(),
+        otp: otp.trim(),
+        role,
         name: fullName.trim(),
-        mobileMasked: `+91 ••••••${mobile.trim().slice(-4)}`,
       });
+      setVerified(true);
+      window.setTimeout(() => {
+        navigate(role === 'owner' ? 'owner' : 'verification');
+      }, 600);
+    } catch (err) {
+      if (err instanceof TypeError) {
+        // Offline / frontend-only preview fallback
+        setVerified(true);
+        if (role === 'student') {
+          updateUserProfile({
+            name: fullName.trim(),
+            mobileMasked: `+91 ••••••${mobile.trim().slice(-4)}`,
+          });
+        }
+        window.setTimeout(() => {
+          navigate(role === 'owner' ? 'owner' : 'verification');
+        }, 750);
+      } else {
+        setError(err instanceof Error ? err.message : 'Invalid OTP.');
+      }
     }
-
-    window.setTimeout(() => {
-      navigate(role === 'owner' ? 'owner' : 'verification');
-    }, 750);
   };
 
   return (
@@ -208,6 +250,12 @@ export function SignUpOtpScreen() {
                 </button>
               </div>
             </div>
+
+            {otpInfo && (
+              <p className="rounded-sm bg-light-secondary-container px-3 py-2 font-body text-label-md text-light-on-secondary-container">
+                {otpInfo}
+              </p>
+            )}
 
             {error && (
               <p className="rounded-sm bg-light-error-container px-3 py-2 font-body text-label-md text-light-on-error-container">

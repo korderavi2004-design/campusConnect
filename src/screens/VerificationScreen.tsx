@@ -3,7 +3,12 @@ import { AppShell } from '../components/AppShell';
 import { useApp } from '../context/AppContext';
 
 export function VerificationScreen() {
-  const { user, completeLevel3Verification, uploadVerificationDocument } = useApp();
+  const {
+    user,
+    completeLevel3Verification,
+    requestCollegeEmailOtp,
+    uploadVerificationDocument,
+  } = useApp();
 
   const [collegeEmail, setCollegeEmail] = useState(user.collegeEmail);
   const [otpSent, setOtpSent] = useState(false);
@@ -17,27 +22,39 @@ export function VerificationScreen() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleSendOtp = () => {
+  const handleSendOtp = async () => {
     const trimmed = collegeEmail.trim().toLowerCase();
     if (!trimmed.includes('@') || !trimmed.includes('.')) {
       setEmailError('Enter a valid official college email address.');
       return;
     }
     setEmailError('');
-    setOtpSent(true);
+    try {
+      const res = await requestCollegeEmailOtp(trimmed);
+      if (res.devOtp) {
+        setOtpInput(res.devOtp);
+      }
+      setOtpSent(true);
+    } catch (err) {
+      setEmailError(err instanceof Error ? err.message : 'Unable to send college OTP.');
+    }
   };
 
-  const handleConfirmOtp = (e: React.FormEvent) => {
+  const handleConfirmOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\d{6}$/.test(otpInput.trim())) {
       setEmailError('Enter the 6-digit OTP sent to your college inbox.');
       return;
     }
     setEmailError('');
-    completeLevel3Verification(collegeEmail.trim());
+    try {
+      await completeLevel3Verification(collegeEmail.trim(), otpInput.trim());
+    } catch (err) {
+      setEmailError(err instanceof Error ? err.message : 'Invalid college OTP.');
+    }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -59,11 +76,18 @@ export function VerificationScreen() {
     }
 
     const sizeMb = `${Math.max(0.1, file.size / (1024 * 1024)).toFixed(1)} MB`;
-    uploadVerificationDocument(file.name, sizeMb);
-    setUploadStatus({
-      type: 'success',
-      message: `Uploaded "${file.name}" (${sizeMb}) to encrypted private storage and queued for Admin Review.`,
-    });
+    try {
+      await uploadVerificationDocument(file.name, sizeMb, file);
+      setUploadStatus({
+        type: 'success',
+        message: `Uploaded "${file.name}" (${sizeMb}) to encrypted private storage and queued for Admin Review.`,
+      });
+    } catch (err) {
+      setUploadStatus({
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Upload failed.',
+      });
+    }
     e.target.value = '';
   };
 

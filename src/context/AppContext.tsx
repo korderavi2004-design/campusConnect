@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { apiRequest, getStoredToken, setStoredToken } from '../api/client';
 import {
   INITIAL_AUDIT_LOG,
   INITIAL_CANDIDATES,
@@ -117,8 +118,22 @@ interface AppContextValue {
   navigate: (screen: ScreenId) => void;
   user: StudentProfile;
   updateUserProfile: (patch: Partial<StudentProfile>) => void;
-  completeLevel3Verification: (email: string) => void;
-  uploadVerificationDocument: (fileName: string, sizeLabel: string) => void;
+  completeLevel3Verification: (email: string, otp?: string) => Promise<void>;
+  requestCollegeEmailOtp: (email: string) => Promise<{ devOtp?: string }>;
+  uploadVerificationDocument: (fileName: string, sizeLabel: string, file?: File) => Promise<void>;
+  requestMobileOtp: (input: {
+    mobile: string;
+    role: 'student' | 'owner';
+    name?: string;
+  }) => Promise<{ devOtp?: string; resendCooldownSec: number; resendsRemaining: number }>;
+  verifyMobileOtp: (input: {
+    mobile: string;
+    otp: string;
+    role: 'student' | 'owner';
+    name?: string;
+  }) => Promise<void>;
+  logout: () => Promise<void>;
+  isAuthenticated: boolean;
 
   matches: ComputedMatch[];
   selectedMatchId: string;
@@ -215,6 +230,92 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [auditLog, setAuditLog] = useState<AuditLogEntry[]>(INITIAL_AUDIT_LOG);
 
   const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => Boolean(getStoredToken()));
+
+  const hydrateFromBackend = async (activeTokenPresent: boolean) => {
+    try {
+      const housingRes = await apiRequest<{
+        listings: HousingListing[];
+        savedIds: string[];
+        enquiredIds: string[];
+      }>('/housing');
+      if (housingRes.listings?.length) {
+        setListings(housingRes.listings);
+      }
+      if (housingRes.savedIds) {
+        setSavedListingIds(
+          Object.fromEntries(housingRes.savedIds.map((id) => [id, true]))
+        );
+      }
+      if (housingRes.enquiredIds) {
+        setEnquiredListingIds(
+          Object.fromEntries(housingRes.enquiredIds.map((id) => [id, true]))
+        );
+      }
+    } catch {
+      // Backend offline fallback: keep local seeded state
+    }
+
+    if (!activeTokenPresent) return;
+
+    try {
+      const meRes = await apiRequest<{ user: StudentProfile & { role?: string } }>('/auth/me');
+      setUser(meRes.user);
+      setIsAuthenticated(true);
+
+      const notifRes = await apiRequest<{ notifications: AppNotification[] }>('/notifications');
+      setNotifications(notifRes.notifications);
+
+      if (meRes.user.role === 'student' || meRes.user.role === 'admin') {
+        const convoRes = await apiRequest<{
+          conversations: Conversation[];
+          blockedIds: Record<string, boolean>;
+        }>('/conversations');
+        setConversations(convoRes.conversations);
+        setBlockedIds(convoRes.blockedIds || {});
+        if (convoRes.conversations[0]) {
+          setActiveConversationId(convoRes.conversations[0].id);
+        }
+      }
+
+      if (meRes.user.role === 'student' && meRes.user.trustLevel >= 2) {
+        const matchRes = await apiRequest<{ sentRequestIds: string[] }>('/matches');
+        setSentRequests(
+          Object.fromEntries((matchRes.sentRequestIds || []).map((id) => [id, true]))
+        );
+      }
+
+      if (meRes.user.role === 'owner') {
+        const ownerRes = await apiRequest<{
+          listings: HousingListing[];
+          enquiries: OwnerEnquiry[];
+        }>('/owner/dashboard');
+        setListings((prev) => {
+          const otherListings = prev.filter((l) => !l.isOwnedByCurrentOwner);
+          return [...ownerRes.listings, ...otherListings];
+        });
+        setOwnerEnquiries(ownerRes.enquiries);
+      }
+
+      if (meRes.user.role === 'admin') {
+        const adminRes = await apiRequest<{
+          reviewQueue: ReviewQueueItem[];
+          reports: ModerationReport[];
+          auditLog: AuditLogEntry[];
+        }>('/admin/overview');
+        setReviewQueue(adminRes.reviewQueue);
+        setReports(adminRes.reports);
+        setAuditLog(adminRes.auditLog);
+      }
+    } catch {
+      setStoredToken(null);
+      setIsAuthenticated(false);
+    }
+  };
+
+  useEffect(() => {
+    void hydrateFromBackend(Boolean(getStoredToken()));
+  }, []);
 
   const navigate = (next: ScreenId) => {
     setScreen(next);
@@ -232,6 +333,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [notifications]
   );
 
+  const requestMobileOtp: AppContextValue['requestMobileOtp'] = async (input) => {
+    return apiRequest('/auth/otp/request', {
+      method: 'POST',
+      body: input,
+    });
+  };
+
+  const verifyMobileOtp: AppContextValue['verifyMobileOtp'] = async (input) => {
+    const res = await apiRequest<{ token: string; user: StudentProfile }>('/auth/otp/verify', {
+      method: 'POST',
+      body: input,
+    });
+    setStoredToken(res.token);
+    setUser(res.user);
+    setIsAuthenticated(true);
+    await hydrateFromBackend(true);
+  };
+
+  const logout = async () => {
+    if (getStoredToken()) {
+      await apiRequest('/auth/logout', { method: 'POST' }).catch(() => {});
+    }
+    setStoredToken(null);
+    setIsAuthenticated(false);
+  };
+
   const updateUserProfile = (patch: Partial<StudentProfile>) => {
     setUser((prev) => {
       const updated = { ...prev, ...patch };
@@ -242,9 +369,40 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       return updated;
     });
+    if (getStoredToken()) {
+      void apiRequest<{ profile: StudentProfile }>('/profile', {
+        method: 'PATCH',
+        body: patch,
+      })
+        .then((res) => setUser(res.profile))
+        .catch(() => {});
+    }
   };
 
-  const completeLevel3Verification = (email: string) => {
+  const requestCollegeEmailOtp = async (email: string) => {
+    if (!getStoredToken()) {
+      return { devOtp: '739204' };
+    }
+    return apiRequest<{ devOtp?: string }>('/verification/college-email/otp', {
+      method: 'POST',
+      body: { collegeEmail: email },
+    });
+  };
+
+  const completeLevel3Verification = async (email: string, otp?: string) => {
+    if (getStoredToken() && otp) {
+      const res = await apiRequest<{ profile: StudentProfile; notification: AppNotification }>(
+        '/verification/college-email/verify',
+        {
+          method: 'POST',
+          body: { collegeEmail: email, otp },
+        }
+      );
+      setUser(res.profile);
+      setNotifications((prev) => [res.notification, ...prev]);
+      return;
+    }
+
     setUser((prev) => ({
       ...prev,
       collegeEmail: email,
@@ -263,7 +421,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     ]);
   };
 
-  const uploadVerificationDocument = (fileName: string, sizeLabel: string) => {
+  const uploadVerificationDocument = async (
+    fileName: string,
+    sizeLabel: string,
+    file?: File
+  ) => {
+    if (getStoredToken() && file) {
+      const formData = new FormData();
+      formData.append('kind', 'admission_proof');
+      formData.append('file', file);
+      const res = await apiRequest<{
+        profile: StudentProfile;
+        reviewItem: ReviewQueueItem | null;
+      }>('/verification/documents', {
+        method: 'POST',
+        formData,
+      });
+      setUser(res.profile);
+      if (res.reviewItem) {
+        setReviewQueue((prev) => [res.reviewItem!, ...prev]);
+      }
+      return;
+    }
+
     setUser((prev) => ({
       ...prev,
       admissionDocName: fileName,
@@ -286,16 +466,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const sendRoommateRequest = (candidateId: string) => {
     setSentRequests((prev) => ({ ...prev, [candidateId]: true }));
+    if (getStoredToken()) {
+      void apiRequest(`/matches/${candidateId}/request`, { method: 'POST' }).catch(() => {});
+    }
   };
 
   const toggleSaveListing = (id: string) => {
     setSavedListingIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    if (getStoredToken()) {
+      void apiRequest(`/housing/${id}/save`, { method: 'POST' }).catch(() => {});
+    }
   };
 
   const sendHousingEnquiry = (listingId: string) => {
     const listing = listings.find((l) => l.id === listingId);
     if (!listing) return;
     setEnquiredListingIds((prev) => ({ ...prev, [listingId]: true }));
+    if (getStoredToken()) {
+      void apiRequest<{ enquiry: OwnerEnquiry }>(`/housing/${listingId}/enquire`, {
+        method: 'POST',
+      })
+        .then((res) => setOwnerEnquiries((prev) => [res.enquiry, ...prev]))
+        .catch(() => {});
+      return;
+    }
     const newEnquiry: OwnerEnquiry = {
       id: `enq-${Date.now()}`,
       studentName: user.name,
@@ -309,6 +503,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addOwnerListing: AppContextValue['addOwnerListing'] = (input) => {
+    if (getStoredToken()) {
+      void apiRequest<{ listing: HousingListing; reviewItem: ReviewQueueItem }>(
+        '/owner/listings',
+        {
+          method: 'POST',
+          body: input,
+        }
+      )
+        .then((res) => {
+          setListings((prev) => [res.listing, ...prev]);
+          setReviewQueue((prev) => [res.reviewItem, ...prev]);
+        })
+        .catch(() => {});
+      return;
+    }
     const newId = `LST-${Math.floor(130 + Math.random() * 800)}`;
     const imageMap: Record<HousingType, string> = {
       PG: STITCH_IMAGES.housingPgRoom,
@@ -364,9 +573,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const updateOwnerListing = (id: string, patch: Partial<HousingListing>) => {
     setListings((prev) => prev.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+    if (getStoredToken()) {
+      void apiRequest(`/owner/listings/${id}`, {
+        method: 'PATCH',
+        body: patch,
+      }).catch(() => {});
+    }
   };
 
   const openChatWithPerson: AppContextValue['openChatWithPerson'] = (person) => {
+    if (getStoredToken()) {
+      void apiRequest<{ conversation: Conversation }>('/conversations', {
+        method: 'POST',
+        body: {
+          participantId: person.id,
+          contextBanner: person.contextBanner,
+        },
+      })
+        .then((res) => {
+          setConversations((prev) => {
+            const exists = prev.some((c) => c.id === res.conversation.id);
+            return exists ? prev : [res.conversation, ...prev];
+          });
+          setActiveConversationId(res.conversation.id);
+          navigate('chat');
+        })
+        .catch(() => {});
+      return;
+    }
     setConversations((prev) => {
       const existing = prev.find((c) => c.id === person.id);
       if (existing) return prev;
@@ -391,6 +625,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const sendChatMessage = (conversationId: string, text: string) => {
     const trimmed = text.trim();
     if (!trimmed || blockedIds[conversationId]) return;
+    if (getStoredToken()) {
+      void apiRequest<{
+        message: Conversation['messages'][number];
+        lastTime: string;
+      }>(`/conversations/${conversationId}/messages`, {
+        method: 'POST',
+        body: { text: trimmed },
+      })
+        .then((res) => {
+          setConversations((prev) =>
+            prev.map((c) =>
+              c.id === conversationId
+                ? { ...c, lastTime: res.lastTime, messages: [...c.messages, res.message] }
+                : c
+            )
+          );
+        })
+        .catch(() => {});
+      return;
+    }
     const nowLabel = formatShortTime();
     setConversations((prev) =>
       prev.map((c) => {
@@ -415,12 +669,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const toggleBlockUser = (conversationId: string, blocked: boolean) => {
     setBlockedIds((prev) => ({ ...prev, [conversationId]: blocked }));
+    if (getStoredToken()) {
+      void apiRequest(`/conversations/${conversationId}/block`, {
+        method: 'PATCH',
+        body: { blocked },
+      }).catch(() => {});
+    }
   };
 
   const toggleEnquiryScheduled = (enquiryId: string) => {
     setOwnerEnquiries((prev) =>
       prev.map((e) => (e.id === enquiryId ? { ...e, scheduled: !e.scheduled } : e))
     );
+    if (getStoredToken()) {
+      void apiRequest(`/owner/enquiries/${enquiryId}/schedule`, { method: 'PATCH' }).catch(
+        () => {}
+      );
+    }
   };
 
   const appendAudit = (
@@ -444,6 +709,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logAdminDocView = (item: ReviewQueueItem) => {
+    if (getStoredToken()) {
+      void apiRequest<{ auditEntry: AuditLogEntry }>(`/admin/review-queue/${item.id}/view-doc`, {
+        method: 'POST',
+      })
+        .then((res) => setAuditLog((prev) => [res.auditEntry, ...prev]))
+        .catch(() => {});
+      return;
+    }
     appendAudit(
       item.targetId,
       'View Document',
@@ -461,6 +734,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   ) => {
     const targetItem = reviewQueue.find((i) => i.id === itemId);
     if (!targetItem) return;
+
+    if (getStoredToken()) {
+      void apiRequest<{ item: ReviewQueueItem; auditEntry: AuditLogEntry }>(
+        `/admin/review-queue/${itemId}/resolve`,
+        {
+          method: 'POST',
+          body: { status, decision, reason, tone },
+        }
+      )
+        .then((res) => {
+          setReviewQueue((prev) => prev.map((i) => (i.id === itemId ? res.item : i)));
+          setAuditLog((prev) => [res.auditEntry, ...prev]);
+        })
+        .catch(() => {});
+      return;
+    }
 
     setReviewQueue((prev) =>
       prev.map((item) =>
@@ -491,6 +780,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   ) => {
     const rep = reports.find((r) => r.id === reportId);
     if (!rep) return;
+    if (getStoredToken()) {
+      void apiRequest<{ report: ModerationReport; auditEntry: AuditLogEntry }>(
+        `/admin/reports/${reportId}/resolve`,
+        {
+          method: 'POST',
+          body: { status, decision, reason },
+        }
+      )
+        .then((res) => {
+          setReports((prev) => prev.map((r) => (r.id === reportId ? res.report : r)));
+          setAuditLog((prev) => [res.auditEntry, ...prev]);
+        })
+        .catch(() => {});
+      return;
+    }
     setReports((prev) =>
       prev.map((r) => (r.id === reportId ? { ...r, status } : r))
     );
@@ -503,6 +807,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const submitUserReport = (targetName: string, targetId: string, reason: string) => {
+    if (getStoredToken()) {
+      void apiRequest<{ report: ModerationReport }>('/reports', {
+        method: 'POST',
+        body: { targetId, targetName, reason, alsoBlock: false },
+      })
+        .then((res) => setReports((prev) => [res.report, ...prev]))
+        .catch(() => {});
+      return;
+    }
     const newReport: ModerationReport = {
       id: `rep-${Date.now()}`,
       accountId: targetId.toUpperCase(),
@@ -516,12 +829,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const markAllNotificationsRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    if (getStoredToken()) {
+      void apiRequest('/notifications/read-all', { method: 'PATCH' }).catch(() => {});
+    }
   };
 
   const markNotificationRead = (id: string) => {
     setNotifications((prev) =>
       prev.map((n) => (n.id === id ? { ...n, read: true } : n))
     );
+    if (getStoredToken()) {
+      void apiRequest(`/notifications/${id}/read`, { method: 'PATCH' }).catch(() => {});
+    }
   };
 
   return (
@@ -532,7 +851,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         user,
         updateUserProfile,
         completeLevel3Verification,
+        requestCollegeEmailOtp,
         uploadVerificationDocument,
+        requestMobileOtp,
+        verifyMobileOtp,
+        logout,
+        isAuthenticated,
         matches,
         selectedMatchId,
         setSelectedMatchId,
