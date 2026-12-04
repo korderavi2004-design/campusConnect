@@ -53,7 +53,8 @@ export async function apiRequest<T>(
     body = JSON.stringify(options.body);
   }
 
-  const res = await fetch(`/api/v1${path}`, {
+  const baseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+  const res = await fetch(`${baseUrl}/api/v1${path}`, {
     method: options.method || 'GET',
     headers,
     body,
