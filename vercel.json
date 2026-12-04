@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://campus-connect-0-1.onrender.com/api/$1"
+      "destination": "https://campus-connect-0-4.onrender.com/api/$1"
     }
   ]
 }
